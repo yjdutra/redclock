@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Preview</title>
+<style>
+  @font-face{font-family:"Cormorant"; src:url("fonts/CormorantGaramond-Italic[wght].ttf"); font-weight:300 700; font-style:italic;}
+  :root{ --r:59px; --w:300px; --h:118px; }
+  html,body{margin:0;padding:0}
+  body{
+    background: radial-gradient(120% 90% at 18% 8%, #8ea3b4 0%, #6d8396 38%, #4e6475 70%, #3b4c5a 100%);
+    font-family:"Roboto","Noto Sans",system-ui,sans-serif;
+    padding:34px 30px; display:flex; flex-direction:column; gap:30px; align-items:flex-start;
+  }
+  .widget{
+    position:relative; width:var(--w); height:var(--h); border-radius:var(--r);
+    background:
+      radial-gradient(85% 115% at 26% -12%, rgba(255,255,255,.21) 0%, rgba(255,255,255,.07) 46%, rgba(255,255,255,0) 68%),
+      linear-gradient(176deg, #e75a53 0%, #d9403d 26%, #c22a2c 58%, #a81a1e 100%);
+    box-shadow: 0 2px 3px rgba(20,0,2,.22), 0 6px 14px rgba(20,0,2,.26), 0 14px 30px rgba(20,0,2,.2);
+    display:flex; align-items:center; overflow:hidden;
+  }
+  .widget::after{content:""; position:absolute; inset:0; border-radius:var(--r);
+    border:1.2px solid rgba(255,170,163,.30); pointer-events:none;}
+  .clock{position:relative; width:94px; height:94px; margin-left:12px; flex:none;}
+  .clock img{position:absolute; inset:0; width:100%; height:100%;}
+  .h-hour{transform:rotate(var(--ah));} .h-min{transform:rotate(var(--am));} .h-sec{transform:rotate(var(--as));}
+  .side{flex:1; min-width:0; padding:0 13px 0 11px; color:#fff;}
+  .hero{font:italic 500 1px "Cormorant",serif; font-feature-settings:"lnum"; line-height:1;}
+  .hero.digits{font-size:46px;}
+  .hero.words{font-size:22px; line-height:1.1;}
+  .date{font:italic 500 15px "Cormorant",serif; font-feature-settings:"lnum"; color:rgba(255,255,255,.80); margin-top:5px;}
+  .cap{color:#9fb0bd; font:12px/1.4 sans-serif; margin:-22px 0 0 2px}
+</style></head><body>
+
+<div class="widget" style="--ah:-62deg; --am:112deg; --as:-131deg">
+  <div class="clock"><img src="png/dial.png"><img class="h-hour" src="png/hand_hour.png">
+    <img class="h-min" src="png/hand_minute.png"><img class="h-sec" src="png/hand_second.png"></div>
+  <div class="side"><div class="hero digits">19:42</div><div class="date">Seg., 30 de nov.</div></div>
+</div>
+<div class="cap">3x1 &mdash; algarismos</div>
+
+<div class="widget" style="--ah:-62deg; --am:112deg; --as:-131deg">
+  <div class="clock"><img src="png/dial.png"><img class="h-hour" src="png/hand_hour.png">
+    <img class="h-min" src="png/hand_minute.png"><img class="h-sec" src="png/hand_second.png"></div>
+  <div class="side"><div class="hero words">Sete e quarenta<br>e dois da noite</div><div class="date">Seg., 30 de nov.</div></div>
+</div>
+<div class="cap">3x1 &mdash; por extenso</div>
+
+</body></html>

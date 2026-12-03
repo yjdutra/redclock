@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Corpo vermelho do widget em pilula (raio grande = metade da altura): sombra em camadas + base com degrade + brilho + fio de luz -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:left="1dp" android:right="1dp" android:top="5dp" android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <solid android:color="#10000000" />
+        </shape>
+    </item>
+    <item android:left="2dp" android:right="2dp" android:top="4dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <solid android:color="#14000000" />
+        </shape>
+    </item>
+    <item android:left="3dp" android:right="3dp" android:top="3dp" android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <solid android:color="#1A000000" />
+        </shape>
+    </item>
+
+    <item android:left="3dp" android:right="3dp" android:top="1dp" android:bottom="4dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="@color/body_top"
+                android:centerColor="@color/body_mid"
+                android:centerY="0.42"
+                android:endColor="@color/body_bottom"
+                android:type="linear" />
+            <stroke android:width="1dp" android:color="#38FFB4AC" />
+        </shape>
+    </item>
+
+    <item android:left="3dp" android:right="3dp" android:top="1dp" android:bottom="4dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:type="radial"
+                android:centerX="0.27"
+                android:centerY="0.02"
+                android:gradientRadius="86%p"
+                android:startColor="#36FFFFFF"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

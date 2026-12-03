@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Red Clock</string>
+    <string name="config_title">Clock widget</string>
+    <string name="widget_description">Classic red analog clock with the time beside it.</string>
+
+    <string name="section_display">Time display</string>
+    <string name="section_format">Hour format</string>
+    <string name="section_extras">Details</string>
+
+    <string name="opt_digits">Digits</string>
+    <string name="opt_digits_sub">19:42</string>
+    <string name="opt_words">In words</string>
+    <string name="opt_words_sub">Seven forty-two in the evening</string>
+
+    <string name="opt_system">System</string>
+    <string name="opt_24h">24 hours</string>
+    <string name="opt_12h">12 hours</string>
+
+    <string name="opt_show_date">Show the date</string>
+    <string name="opt_show_seconds">Second hand</string>
+    <string name="opt_show_seconds_sub">Ticks every second</string>
+
+    <string name="btn_save">Add widget</string>
+    <string name="btn_save_edit">Save</string>
+    <string name="about_body">Add the widget from your home screen: long press an empty spot, choose Widgets, then Red Clock.\n\nTap the widget to open the clock app. Long press it to change the settings.</string>
+
+    <string name="words_midnight">midnight</string>
+    <string name="words_noon">noon</string>
+    <string name="btn_pin">Add to home screen</string>
+    <string name="pin_unsupported">Your launcher does not support adding widgets this way. Long press the home screen and pick Widgets.</string>
+</resources>

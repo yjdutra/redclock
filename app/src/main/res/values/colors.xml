@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="body_top">#E7564F</color>
+    <color name="body_mid">#C92B2D</color>
+    <color name="body_bottom">#A81A1E</color>
+
+
+    <color name="cfg_bg">#FF14161A</color>
+    <color name="cfg_card">#FF1E2128</color>
+    <color name="cfg_card_sel">#FF2A1F23</color>
+    <color name="cfg_text">#FFF2F3F5</color>
+    <color name="cfg_text_dim">#99F2F3F5</color>
+    <color name="accent">#FFD8393A</color>
+</resources>

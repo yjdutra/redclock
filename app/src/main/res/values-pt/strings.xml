@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Relógio Vermelho</string>
+    <string name="config_title">Widget de relógio</string>
+    <string name="widget_description">Relógio analógico vermelho clássico com o horário ao lado.</string>
+
+    <string name="section_display">Horário</string>
+    <string name="section_format">Formato da hora</string>
+    <string name="section_extras">Detalhes</string>
+
+    <string name="opt_digits">Algarismos</string>
+    <string name="opt_digits_sub">19:42</string>
+    <string name="opt_words">Por extenso</string>
+    <string name="opt_words_sub">Sete e quarenta e dois da noite</string>
+
+    <string name="opt_system">Do sistema</string>
+    <string name="opt_24h">24 horas</string>
+    <string name="opt_12h">12 horas</string>
+
+    <string name="opt_show_date">Mostrar a data</string>
+    <string name="opt_show_seconds">Ponteiro de segundos</string>
+    <string name="opt_show_seconds_sub">Avança a cada segundo</string>
+
+    <string name="btn_save">Adicionar widget</string>
+    <string name="btn_save_edit">Salvar</string>
+    <string name="about_body">Para adicionar: segure um espaço vazio na tela inicial, toque em Widgets e escolha Relógio Vermelho.\n\nUm toque no widget abre o app de relógio. Segure o widget para mudar as opções.</string>
+
+    <string name="words_midnight">meia-noite</string>
+    <string name="words_noon">meio-dia</string>
+    <string name="btn_pin">Adicionar à tela inicial</string>
+    <string name="pin_unsupported">Seu launcher não aceita adicionar por aqui. Segure a tela inicial e escolha Widgets.</string>
+</resources>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cfg_bg"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingTop="22dp"
+            android:paddingBottom="12dp">
+
+            <FrameLayout
+                android:id="@+id/preview_frame"
+                android:layout_width="match_parent"
+                android:layout_height="186dp"
+                android:background="@drawable/preview_frame"
+                android:padding="16dp" />
+
+            <TextView
+                style="@style/Section"
+                android:text="@string/section_display" />
+
+            <RadioGroup
+                android:id="@+id/group_mode"
+                style="@style/Card"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/mode_digits"
+                    style="@style/Choice"
+                    android:text="@string/opt_digits" />
+
+                <RadioButton
+                    android:id="@+id/mode_words"
+                    style="@style/Choice"
+                    android:text="@string/opt_words" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/Section"
+                android:text="@string/section_format" />
+
+            <RadioGroup
+                android:id="@+id/group_format"
+                style="@style/Card"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/fmt_system"
+                    style="@style/Choice"
+                    android:text="@string/opt_system" />
+
+                <RadioButton
+                    android:id="@+id/fmt_24"
+                    style="@style/Choice"
+                    android:text="@string/opt_24h" />
+
+                <RadioButton
+                    android:id="@+id/fmt_12"
+                    style="@style/Choice"
+                    android:text="@string/opt_12h" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/Section"
+                android:text="@string/section_extras" />
+
+            <LinearLayout
+                style="@style/Card"
+                android:orientation="vertical">
+
+                <Switch
+                    android:id="@+id/sw_date"
+                    style="@style/Toggle"
+                    android:text="@string/opt_show_date" />
+
+                <Switch
+                    android:id="@+id/sw_seconds"
+                    style="@style/Toggle"
+                    android:text="@string/opt_show_seconds" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btn_save"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/btn_primary"
+        android:fontFamily="sans-serif-medium"
+        android:stateListAnimator="@null"
+        android:text="@string/btn_save"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFFFF"
+        android:textSize="16sp" />
+</LinearLayout>

@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Capa</title>
+<!-- Capa do README: renderizar em 1600x820 (ver README, secao Arte) -->
+<style>
+  @font-face{font-family:"Cormorant"; src:url("fonts/CormorantGaramond-Italic[wght].ttf"); font-weight:300 700; font-style:italic;}
+  html,body{margin:0}
+  body{width:1600px; height:820px; overflow:hidden; display:flex; align-items:center; gap:70px;
+    padding:0 90px; box-sizing:border-box; font-family:Roboto,sans-serif;
+    background:radial-gradient(120% 120% at 15% 10%, #e0524c 0%, #b82326 38%, #6e0f14 75%, #3d070b 100%);}
+  .txt{flex:1; color:#fff}
+  h1{font:italic 500 104px/1 "Cormorant",serif; margin:0 0 18px; letter-spacing:-1px}
+  p{font:300 27px/1.45 Roboto,sans-serif; margin:0; color:rgba(255,255,255,.86); max-width:620px}
+  .line{width:300px; height:2px; margin:30px 0 26px; background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
+  .tags{font:400 21px Roboto,sans-serif; color:rgba(255,255,255,.75)}
+  .phones{display:flex; gap:34px; align-items:center}
+  .phone{width:296px; border-radius:42px; padding:10px; background:#0d0d10;
+    box-shadow:0 30px 60px rgba(0,0,0,.45), 0 0 0 2px rgba(255,255,255,.08)}
+  .phone img{display:block; width:100%; border-radius:33px}
+  .phone.b{transform:translateY(26px)}
+</style></head><body>
+  <div class="txt">
+    <h1>Relógio Vermelho</h1>
+    <p>Widget de relógio para Android: ponteiros de verdade e o horário em algarismos ou por extenso, em Cormorant Garamond.</p>
+    <div class="line"></div>
+    <div class="tags">Java · RemoteViews · sem dependências · Android 10+</div>
+  </div>
+  <div class="phones">
+    <div class="phone"><img src="../docs/tela-inicial.png"></div>
+    <div class="phone b"><img src="../docs/opcoes.png"></div>
+  </div>
+</body></html>

@@ -1,0 +1,108 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Fontes candidatas</title>
+<!--
+  Comparacao de fontes no tamanho real do Galaxy A17 (One UI):
+  widget 406x98 dp, conteudo escalado por 0,8333 -> renderizar com
+  --force-device-scale-factor=2.34375 (2.8125 x 0.8333).
+  Layout igual ao modo compacto de widget_clock.xml: relogio 78dp, caixa do horario 56dp,
+  data abaixo. O tamanho do texto imita o autosize: comeca no maximo e encolhe ate caber.
+-->
+<style>
+  @font-face{font-family:"Pinyon"; src:url(fonts/PinyonScript-Regular.ttf);}
+  @font-face{font-family:"Petit"; src:url(fonts/PetitFormalScript-Regular.ttf);}
+  @font-face{font-family:"Herr"; src:url(fonts/HerrVonMuellerhoff-Regular.ttf);}
+  @font-face{font-family:"Cormorant"; src:url("fonts/CormorantGaramond-Italic[wght].ttf"); font-weight:300 700; font-style:italic;}
+  @font-face{font-family:"Playfair"; src:url("fonts/PlayfairDisplay-Italic[wght].ttf"); font-weight:400 900; font-style:italic;}
+  @font-face{font-family:"EBG"; src:url("fonts/EBGaramond-Italic[wght].ttf"); font-weight:400 800; font-style:italic;}
+
+  html,body{margin:0;padding:0}
+  body{background:#1c70bd; font-family:Roboto,sans-serif; padding:14px 16px 6px;}
+  h1{font:500 13px Roboto,sans-serif; color:#fff; margin:0 0 2px 4px}
+  .sub{font:400 10px Roboto,sans-serif; color:#cfe3f5; margin:0 0 10px 4px}
+  .row{display:flex; gap:14px; align-items:center; margin-bottom:4px}
+  .label{font:500 11px Roboto,sans-serif; color:#fff; margin:8px 0 3px 6px}
+  .label span{font-weight:400; color:#cfe3f5}
+
+  .widget{position:relative; width:406px; height:98px; flex:none}
+  .body{position:absolute; left:3px; right:3px; top:1px; bottom:4px; border-radius:46.5px;
+    background:
+      radial-gradient(86% 120% at 27% 2%, rgba(255,255,255,.21) 0%, rgba(255,255,255,0) 70%),
+      linear-gradient(180deg, #E7564F 0%, #C92B2D 42%, #A81A1E 100%);
+    box-shadow:0 1px 1px rgba(0,0,0,.10), 0 3px 4px rgba(0,0,0,.12);
+    border:1px solid rgba(255,180,172,.22); box-sizing:border-box}
+  .widget.atual .body{border-radius:30px}
+  .content{position:absolute; inset:4px 16px 7px 10px; display:flex; align-items:center}
+  .clock{position:relative; width:78px; height:78px; flex:none}
+  .clock img{position:absolute; inset:0; width:100%; height:100%}
+  .side{flex:1; min-width:0; padding-left:13px; color:#fff; display:flex; flex-direction:column}
+  .time{height:56px; margin-top:4px; display:flex; align-items:center; white-space:nowrap; overflow:visible}
+  .time span{line-height:normal}
+  .date{margin-top:6px; white-space:nowrap; color:rgba(255,255,255,.80); line-height:normal}
+</style></head><body>
+<h1>Fontes candidatas — Relógio Vermelho</h1>
+<div class="sub">Tamanho real no Galaxy A17 (3×1, One UI). Esquerda: por extenso · direita: algarismos. Todas de licença livre (SIL OFL), com ê, ç, ã.</div>
+<div id="rows"></div>
+
+<template id="w">
+  <div class="widget"><div class="body"></div><div class="content">
+    <div class="clock">
+      <img src="png/dial.png">
+      <img src="png/hand_hour.png" style="transform:rotate(271.5deg)">
+      <img src="png/hand_minute.png" style="transform:rotate(18deg)">
+      <img src="png/hand_second.png" style="transform:rotate(240deg)">
+    </div>
+    <div class="side"><div class="time"><span></span></div><div class="date"></div></div>
+  </div></div>
+</template>
+
+<script>
+// nome, familia, peso, estilo, [max extenso, max algarismos, data] em sp
+const C = [
+  ["Atual — Roboto Light / Thin (sans-serif-light)", "Roboto", 300, "normal", [23, 46, 14], 100],
+  ["1 · Pinyon Script", "Pinyon", 400, "normal", [30, 50, 19]],
+  ["2 · Petit Formal Script", "Petit", 400, "normal", [22, 42, 15]],
+  ["3 · Herr Von Muellerhoff", "Herr", 400, "normal", [36, 58, 24]],
+  ["4 · Cormorant Garamond Italic (Medium)", "Cormorant", 500, "italic", [27, 52, 17]],
+  ["5 · Playfair Display Italic", "Playfair", 400, "italic", [23, 44, 15]],
+  ["6 · EB Garamond Italic", "EBG", 400, "italic", [25, 48, 16]],
+];
+
+function widget(c, text, max, digits) {
+  const n = document.getElementById("w").content.firstElementChild.cloneNode(true);
+  if (c[0].startsWith("Atual")) n.classList.add("atual");
+  const t = n.querySelector(".time span"), d = n.querySelector(".date");
+  for (const e of [t, d]) { e.style.fontFamily = c[1]; e.style.fontStyle = c[3]; e.style.fontWeight = c[2]; }
+  if (digits && c[5]) t.style.fontWeight = c[5];
+  t.textContent = text; d.textContent = "Qua., 2 de dez.";
+  t.style.fontSize = max + "px"; t.dataset.max = max;
+  d.style.fontSize = c[4][2] + "px";
+  return n;
+}
+
+const rows = document.getElementById("rows");
+for (const c of C) {
+  const l = document.createElement("div"); l.className = "label"; rows.append(l);
+  const r = document.createElement("div"); r.className = "row"; rows.append(r);
+  r.append(widget(c, "vinte e uma e três", c[4][0], false), widget(c, "21:03", c[4][1], true));
+  l.dataset.name = c[0];
+}
+
+// autosize uniforme: encolhe de 1 em 1 sp ate caber na largura e na altura da caixa
+document.fonts.ready.then(() => {
+  const labels = [...document.querySelectorAll(".label")];
+  document.querySelectorAll(".row").forEach((r, i) => {
+    const got = [];
+    r.querySelectorAll(".time span").forEach(s => {
+      const box = s.parentElement; let px = +s.dataset.max;
+      while (px > 9 && (s.offsetWidth > box.clientWidth || s.offsetHeight > box.clientHeight)) {
+        px -= 1; s.style.fontSize = px + "px";
+      }
+      got.push(px);
+    });
+    const dpx = parseFloat(r.querySelector(".date").style.fontSize);
+    labels[i].innerHTML = labels[i].dataset.name +
+      ` <span>· extenso ${got[0]}sp · algarismos ${got[1]}sp · data ${dpx}sp</span>`;
+  });
+  document.body.dataset.ready = "1";
+});
+</script>
+</body></html>
